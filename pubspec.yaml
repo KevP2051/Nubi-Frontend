@@ -1,0 +1,112 @@
+name: nubi
+description: "Nubi - administra tu dinero, vive tu vida."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^3.3.2
+
+  # Networking
+  dio: ^5.10.0
+
+  # Routing
+  go_router: ^17.3.0
+
+  # Models
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+  # Storage
+  flutter_secure_storage: ^10.3.1
+  shared_preferences: ^2.5.5
+
+  # i18n and formatting
+  # flutter_localizations pins intl exactly; leave the range wide.
+  intl: ^0.20.2
+
+  # UI, animation, charts
+  flutter_animate: ^4.5.2
+  fl_chart: ^1.2.0
+
+  # Plus Jakarta Sans is now bundled (see flutter/fonts below), so google_fonts
+  # is no longer needed. phosphor_icons provides the rounded icon set.
+  # phosphor_flutter (original) sits at 2.1.0 from 2 years ago and extends
+  # IconData, which became `final class` in recent Flutter — it does not
+  # compile against 3.32+. phosphor_icons is a maintained fork that keeps
+  # the same class names.
+  phosphor_icons: ^3.0.1
+
+  cupertino_icons: ^1.0.8
+  image_picker: ^1.2.3
+  path_provider: ^2.1.6
+
+  # Base de datos local (uso sin conexión y, más adelante, IA en el dispositivo).
+  # drift y no sqflite por los streams reactivos: una consulta local devuelve un
+  # Stream que enchufa directo en Riverpod, así que la UI se refresca sola cuando
+  # el motor de sincronización escribe en segundo plano. Con sqflite eso hay que
+  # construirlo a mano y sale más código del que ahorra la dependencia.
+  # SQLite real (y no ObjectBox/Isar) porque la IA local necesitará cargar
+  # extensiones como sqlite-vec.
+  drift: ^2.34.3
+  drift_flutter: ^0.3.1
+
+  # UUID v7 generado en el cliente: es lo que permite crear movimientos sin
+  # conexión y subirlos después sin que se dupliquen al reintentar.
+  uuid: ^4.6.0
+  flutter_gemma: ^1.4.2
+  flutter_gemma_mediapipe: ^1.0.4
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # 2.15.2 pulls analyzer -> meta 1.18.3, which flutter_test pins below.
+  build_runner: ^2.15.1
+  freezed: ^3.2.5
+  json_serializable: ^6.14.0
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.34.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  image_path: "assets/logo/nubi-app-logo.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/logo/nubi-app-logo.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo/
+    - assets/mascot/
+    - assets/illustrations/
+
+  # Bundled so the brand font renders offline and at first paint — no runtime
+  # network fetch (google_fonts) that silently falls back to the system font.
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700

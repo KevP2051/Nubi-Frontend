@@ -1,0 +1,19 @@
+# Plantilla. Copia este archivo a `android/key.properties` y rellénalo con los
+# datos de TU llave. Ese archivo está en .gitignore y no debe salir de tu equipo.
+#
+# Para generar la llave (una sola vez, y guárdala donde no se pierda):
+#
+#   keytool -genkey -v -keystore %USERPROFILE%\nubi-release.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias nubi
+#
+# Te pedirá una contraseña y unos datos de identidad. Apunta la contraseña en un
+# gestor: si pierdes la llave o la contraseña, Google Play NO deja volver a
+# actualizar la app. Habría que publicarla de cero, con otro identificador, y los
+# usuarios existentes no reciben la actualización.
+#
+# Haz copia de seguridad del .jks en un sitio seguro y privado.
+
+storeFile=C:\\Users\\TU_USUARIO\\nubi-release.jks
+storePassword=
+keyAlias=nubi
+keyPassword=

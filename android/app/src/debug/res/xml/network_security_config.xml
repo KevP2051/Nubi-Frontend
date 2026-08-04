@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext HTTP is only allowed for the dev backend. Every other host is
+  still forced to HTTPS. Update the LAN IP if the dev machine changes; when
+  the API moves behind TLS this whole file can be removed.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Physical device on the same Wi-Fi as the dev machine -->
+        <domain includeSubdomains="false">192.168.20.31</domain>
+        <!-- Android emulator's mapping to the host's localhost -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- Desktop tooling / iOS-like fallbacks -->
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>
